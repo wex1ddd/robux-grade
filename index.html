@@ -1,242 +1,360 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roblox Upgrade</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 10%,#34404d 0,transparent 35%),linear-gradient(135deg,#080b10,#1a222c 55%,#090c11);color:#f3f5f8;font:15px Inter,system-ui,sans-serif}
-    header{height:72px;padding:0 max(calc((100vw - 1100px)/2),22px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:#080b0dcc;position:sticky;top:0}
-    .logo{font-size:19px;font-weight:950;letter-spacing:-.5px}.logo span{background:linear-gradient(140deg,#fff,#8c9bab);color:#111;padding:8px 11px;border-radius:9px;margin-right:8px}
-    button,input{font:inherit}button{cursor:pointer;border:1px solid #ffffff25;border-radius:10px;padding:11px 15px;background:#ffffff12;color:#f3f5f8;font-weight:800}
-    button.primary{background:linear-gradient(100deg,#f2f4f7,#aab5c2);color:#10151b;border:0}
-    main{max-width:1100px;margin:0 auto;padding:55px 22px}
-    .eyebrow{font-size:10px;letter-spacing:2px;color:#cbd4de;font-weight:900}
-    h1{font-size:clamp(38px,6vw,64px);line-height:.98;letter-spacing:-3px;margin:14px 0}
-    .muted{color:#aab4c0;line-height:1.6}
-    .layout{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:35px}
-    .panel{background:#151b22e8;border:1px solid #ffffff20;border-radius:18px;padding:22px;box-shadow:0 22px 65px #0008}
-    .panel h2{margin:0 0 12px;font-size:18px}
-    .balance{font-size:36px;font-weight:950;margin:8px 0;color:#e9edf2}
-    .small{font-size:12px;color:#9ca7b3;line-height:1.6}
-    .steps{display:grid;gap:12px;margin-top:22px}
-    .step{padding:15px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff08}
-    .step b{display:block;margin-bottom:5px}
-    .modal{display:none;position:fixed;inset:0;z-index:10;background:#020407d9;align-items:center;justify-content:center;padding:18px}
-    .modalbox{width:min(440px,100%);position:relative}
-    .modalbox input{width:100%;padding:13px;margin:7px 0 14px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white;outline:none}
-    .fieldlabel{display:block;font-size:10px;letter-spacing:1px;color:#aeb8c4;font-weight:900}
-    .close{position:absolute;right:0;top:0}
-    .wide{width:100%;margin-top:8px}
-    #authMessage{min-height:20px;margin-top:12px}
-    @media(max-width:720px){header{padding:0 14px}.layout{grid-template-columns:1fr}main{padding:35px 14px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Upgrade</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 10%,#303946,transparent 40%),linear-gradient(135deg,#080b10,#171e27);color:#f4f5f7;font:15px Arial,sans-serif}
+header{height:75px;padding:0 max(calc((100% - 1100px)/2),20px);display:flex;align-items:center;justify-content:space-between;background:#080b10;border-bottom:1px solid #ffffff20;position:sticky;top:0}
+.logo{font-size:19px;font-weight:900}.gold{color:#f4c76b}
+button{cursor:pointer;padding:12px 17px;border:1px solid #ffffff25;border-radius:11px;background:#ffffff12;color:white;font-weight:bold}
+button:hover{border-color:#e9bd69;background:#ffffff20}
+.primary{background:linear-gradient(110deg,#ffe4a1,#c18a38);color:#211707;border:0}
+main{max-width:1100px;margin:auto;padding:45px 20px}
+h1{font-size:clamp(40px,7vw,68px);margin:15px 0;letter-spacing:-3px}
+h2{font-size:22px}.muted{color:#aab4c0;line-height:1.6}
+.small{font-size:12px;color:#9ca7b3;line-height:1.6}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#d4b879;font-weight:bold}
+.panel{background:linear-gradient(145deg,#1a222c,#11171e);border:1px solid #ffffff20;border-radius:18px;padding:23px;box-shadow:0 20px 55px #0006}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:22px}
+.balance{font-size:38px;font-weight:900;color:#f6e7c5;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{padding:13px;background:#ffffff09;border:1px solid #ffffff15;border-radius:12px}
+.stat strong{display:block;color:#f5d38b;font-size:20px;margin-top:6px}
+.section{margin-top:20px}
+.wheel-layout{display:grid;grid-template-columns:330px 1fr;gap:25px;align-items:center}
+.wheel-wrap{position:relative;width:min(300px,75vw);aspect-ratio:1;margin:10px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:9px solid #332719;box-shadow:0 0 0 3px #d8ad5e,0 15px 45px #0009;background:conic-gradient(#a66d28 0 45deg,#252d39 45deg 90deg,#d3a64f 90deg 135deg,#303b49 135deg 180deg,#a66d28 180deg 225deg,#252d39 225deg 270deg,#d3a64f 270deg 315deg,#303b49 315deg);transition:transform 4.2s cubic-bezier(.12,.72,.12,1)}
+.wheel:after{content:"";position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c7,#a9752e 70%,#4b3011);border:5px solid #2b2115}
+.pointer{position:absolute;z-index:2;top:-8px;left:50%;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:34px solid #fff0c7}
+.result{min-height:55px;padding:14px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff20;margin:15px 0;color:#f4d590;font-weight:bold}
+.history{display:grid;gap:8px;margin-top:12px}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px;background:#ffffff08;border:1px solid #ffffff18;border-radius:10px;font-size:13px}
+.donate{background:linear-gradient(120deg,#322719,#171b21);border-color:#b98b4655}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#020407df;align-items:center;justify-content:center;padding:18px}
+.modalbox{width:min(440px,100%);position:relative}
+input{width:100%;padding:13px;margin:7px 0 14px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white}
+.fieldlabel{display:block;font-size:10px;letter-spacing:1px;color:#aeb8c4;font-weight:bold}
+.wide{width:100%;margin-top:8px}
+.close{position:absolute;right:0;top:0}
+footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:#77828e;font-size:11px}
+@media(max-width:760px){header{padding:0 14px}.grid,.wheel-layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:30px 14px}h1{letter-spacing:-2px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo"><span>R</span>ROBLOX UPGRADE</div>
-    <button id="authOpen">Войти / Регистрация</button>
-  </header>
 
-  <main>
-    <div class="eyebrow">COMMUNITY PROJECT · PROFILE</div>
-    <h1>ТВОЙ ПРОФИЛЬ<br>И ПРОГРЕСС.</h1>
-    <p class="muted">Войди или создай аккаунт, чтобы увидеть свой профиль и виртуальные тренировочные очки.</p>
+<header>
+ <div class="logo">Ⓡ ROBLOX <span class="gold">UPGRADE</span></div>
+ <div>
+  <button id="authOpen">Войти / Регистрация</button>
+  <span id="headerUser" style="display:none;color:#f7d995;font-weight:bold"></span>
+ </div>
+</header>
 
-    <div class="layout">
-      <section class="panel">
-        <h2>Личный кабинет</h2>
-        <div id="profileName" class="balance" style="font-size:25px">Гость</div>
-        <p id="profileStatus" class="muted">Ты не вошёл в аккаунт.</p>
-        <div class="small">Виртуальный баланс</div>
-        <div id="balance" class="balance">—</div>
-        <p class="small">Это только внутренние тренировочные очки сайта. Они не являются Robux, не продаются, не обмениваются и не выводятся.</p>
-        <button id="logoutBtn" style="display:none">Выйти из аккаунта</button>
-      </section>
+<main>
+ <section>
+  <div class="eyebrow">COMMUNITY PROJECT · JUST FOR FUN</div>
+  <h1>ТВОЙ ПРОГРЕСС.<br><span class="gold">ТВОИ ПРАВИЛА.</span></h1>
+  <p class="muted">Развлекательный проект для сообщества Roblox.</p>
+ </section>
 
-      <aside class="panel">
-        <h2>Что дальше?</h2>
-        <div class="steps">
-          <div class="step"><b>1. Создай аккаунт</b><span class="small">Укажи почту, никнейм и пароль.</span></div>
-          <div class="step"><b>2. Подтверди почту</b><span class="small">Если подтверждение включено, открой письмо от Supabase.</span></div>
-          <div class="step"><b>3. Войди</b><span class="small">Профиль загрузится из базы данных.</span></div>
-        </div>
-      </aside>
-    </div>
-  </main>
-
-  <div id="authModal" class="modal">
-    <div class="panel modalbox">
-      <button id="authClose" class="close" aria-label="Закрыть">✕</button>
-      <h2 id="authHeading">Создать аккаунт</h2>
-      <p class="small" id="authDescription">Введи почту, никнейм и пароль.</p>
-
-      <label class="fieldlabel" for="authEmail">ЭЛЕКТРОННАЯ ПОЧТА</label>
-      <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
-
-      <div id="nickField">
-        <label class="fieldlabel" for="authNick">НИКНЕЙМ</label>
-        <input id="authNick" maxlength="20" autocomplete="username" placeholder="Твой ник (3–20 символов)">
-      </div>
-
-      <label class="fieldlabel" for="authPass">ПАРОЛЬ</label>
-      <input id="authPass" type="password" autocomplete="new-password" placeholder="Минимум 8 символов">
-
-      <button id="authSubmit" class="primary wide">Создать аккаунт</button>
-      <button id="authSwitch" class="wide">Уже есть аккаунт? Войти</button>
-      <p id="authMessage" class="small" role="status"></p>
-    </div>
+ <section class="grid">
+  <div class="panel">
+   <div class="eyebrow">PLAYER PROFILE</div>
+   <h2>Личный кабинет</h2>
+   <div id="profileName" class="balance" style="font-size:27px">Гость</div>
+   <p id="profileStatus" class="muted">Войди или зарегистрируйся.</p>
+   <div class="small">Виртуальные очки сайта</div>
+   <div id="balance" class="balance">—</div>
+   <div class="stats">
+    <div class="stat"><span class="small">Статус</span><strong id="profileLevel">Гость</strong></div>
+    <div class="stat"><span class="small">Вращений</span><strong id="spinCount">0</strong></div>
+    <div class="stat"><span class="small">Режим</span><strong>Fun</strong></div>
+   </div>
+   <p class="small">Очки не являются Robux, не продаются, не выводятся и не обмениваются на реальные или игровые ценности.</p>
+   <button id="logoutBtn" style="display:none">Выйти из аккаунта</button>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // Публичный publishable key предназначен для использования в браузере.
-    const SUPABASE_URL = "https://jvlikvyildwofkcihcix.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_J7jY4zR3hwAA14oKtznxtw_c7HJ4bgy";
-    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  <aside class="panel">
+   <div class="eyebrow">WELCOME BACK</div>
+   <h2>Твой игровой уголок</h2>
+   <p class="muted">Следи за историей своих вращений.</p>
+   <div class="history" id="recentHistory"></div>
+  </aside>
+ </section>
 
-    const $ = (id) => document.getElementById(id);
-    let authMode = "signup";
+ <section class="panel section">
+  <div class="eyebrow">LUCKY MOMENT · NO STAKES</div>
+  <h2>Колесо настроения</h2>
+  <p class="muted">Бесплатное развлекательное вращение. Никак не меняет баланс или профиль.</p>
+  <div class="wheel-layout">
+   <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <div id="wheel" class="wheel"></div>
+   </div>
+   <div style="text-align:center">
+    <div class="eyebrow">YOUR MOMENT</div>
+    <div id="wheelResult" class="result">Колесо ждёт твоего нажатия ✨</div>
+    <button id="spinBtn" class="primary">КРУТИТЬ КОЛЕСО</button>
+    <p class="small">Без ставок, покупок попыток, денежных призов или Robux.</p>
+   </div>
+  </div>
+ </section>
 
-    function showMessage(message, isError = false) {
-      $("authMessage").textContent = message;
-      $("authMessage").style.color = isError ? "#ff9a9a" : "#b9e986";
+ <section class="panel section donate">
+  <div class="eyebrow">SUPPORT THE PROJECT</div>
+  <h2>Поддержать проект ✦</h2>
+  <p class="muted">Добровольная поддержка развития сайта. Она не обязательна и не даёт преимуществ, очков или Robux.</p>
+  <button id="donateBtn">Информация о пожертвовании</button>
+  <p class="small" id="donateInfo">Ссылка для поддержки пока не добавлена.</p>
+ </section>
+</main>
+
+<footer>
+ Неофициальный фанатский проект. Не связан с Roblox Corporation и не является официальным сервисом Roblox.
+</footer>
+
+<div id="authModal" class="modal">
+ <div class="panel modalbox">
+  <button id="authClose" class="close">✕</button>
+  <h2 id="authHeading">Создать аккаунт</h2>
+  <p class="small" id="authDescription">Введи почту, никнейм и пароль.</p>
+
+  <label class="fieldlabel">ЭЛЕКТРОННАЯ ПОЧТА</label>
+  <input id="authEmail" type="email" placeholder="name@example.com">
+
+  <div id="nickField">
+   <label class="fieldlabel">НИКНЕЙМ</label>
+   <input id="authNick" maxlength="20" placeholder="Твой ник">
+  </div>
+
+  <label class="fieldlabel">ПАРОЛЬ</label>
+  <input id="authPass" type="password" placeholder="Минимум 8 символов">
+
+  <button id="authSubmit" class="primary wide">Создать аккаунт</button>
+  <button id="authSwitch" class="wide">Уже есть аккаунт? Войти</button>
+  <p id="authMessage" class="small"></p>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://jvlikvyildwofkcihcix.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_J7jY4zR3hwAA14oKtznxtw_c7HJ4bgy";
+const sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+
+let authMode="signup";
+let isSpinning=false;
+const results=[
+ "Легендарный настрой ✨",
+ "Сегодня твой день 🌟",
+ "Стиль +100 😎",
+ "Удача на твоей стороне 🍀",
+ "Главный герой момента 👑",
+ "Энергия прокачана ⚡",
+ "Красивый поворот 🎯",
+ "Настроение: MAX 🔥"
+];
+
+let history=[];
+try{history=JSON.parse(localStorage.getItem("wheelHistory")||"[]")}catch(e){}
+let spins=Number(localStorage.getItem("wheelSpins")||0);
+$("spinCount").textContent=spins;
+
+function message(text,error=false){
+ $("authMessage").textContent=text;
+ $("authMessage").style.color=error?"#ff9999":"#b9e986";
+}
+
+function setMode(mode){
+ authMode=mode;
+ const signup=mode==="signup";
+ $("authHeading").textContent=signup?"Создать аккаунт":"Войти в аккаунт";
+ $("authDescription").textContent=signup?"Введи почту, никнейм и пароль.":"Введи почту и пароль.";
+ $("nickField").style.display=signup?"block":"none";
+ $("authSubmit").textContent=signup?"Создать аккаунт":"Войти";
+ $("authSwitch").textContent=signup?"Уже есть аккаунт? Войти":"Нет аккаунта? Зарегистрироваться";
+ message("");
+}
+
+function openAuth(mode){
+ setMode(mode);
+ $("authModal").style.display="flex";
+}
+
+function closeAuth(){
+ $("authModal").style.display="none";
+}
+
+function setHeader(username){
+ $("authOpen").style.display=username?"none":"inline-block";
+ $("headerUser").style.display=username?"inline-block":"none";
+ if(username)$("headerUser").textContent="@"+username;
+}
+
+async function loadProfile(user){
+ const {data,error}=await sbClient.from("profiles")
+  .select("username,demo_balance")
+  .eq("user_id",user.id).single();
+
+ if(error){
+  console.error(error);
+  $("profileStatus").textContent="Не удалось загрузить профиль.";
+  setHeader(null);
+  return;
+ }
+
+ $("profileName").textContent=data.username;
+ $("profileStatus").textContent="Ты вошёл в аккаунт.";
+ $("balance").textContent=Number(data.demo_balance).toLocaleString("ru-RU");
+ $("profileLevel").textContent="Игрок";
+ $("logoutBtn").style.display="inline-block";
+ setHeader(data.username);
+}
+
+async function refreshSession(){
+ const {data}=await sbClient.auth.getSession();
+ if(data.session)await loadProfile(data.session.user);
+ else{
+  $("profileName").textContent="Гость";
+  $("profileStatus").textContent="Войди или зарегистрируйся.";
+  $("balance").textContent="—";
+  $("profileLevel").textContent="Гость";
+  $("logoutBtn").style.display="none";
+  setHeader(null);
+ }
+}
+
+function renderHistory(){
+ $("recentHistory").innerHTML="";
+ if(!history.length){
+  $("recentHistory").textContent="Пока пусто";
+  return;
+ }
+ history.slice(0,5).forEach(item=>{
+  const row=document.createElement("div");
+  row.className="history-item";
+  const a=document.createElement("span");
+  const b=document.createElement("span");
+  a.textContent=item.result;
+  b.textContent=item.time;
+  row.append(a,b);
+  $("recentHistory").append(row);
+ });
+}
+renderHistory();
+
+$("spinBtn").onclick=()=>{
+ if(isSpinning)return;
+ isSpinning=true;
+ $("spinBtn").disabled=true;
+ $("wheelResult").textContent="Колесо крутится…";
+
+ const index=Math.floor(Math.random()*results.length);
+ const rotation=360*6+(360-index*45-22.5);
+ const current=Number($("wheel").dataset.rotation||0);
+ const next=current+rotation;
+
+ $("wheel").style.transform=`rotate(${next}deg)`;
+ $("wheel").dataset.rotation=next;
+
+ setTimeout(()=>{
+  const result=results[index];
+  $("wheelResult").textContent=result;
+  spins++;
+  $("spinCount").textContent=spins;
+  localStorage.setItem("wheelSpins",spins);
+
+  history.unshift({
+   result,
+   time:new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})
+  });
+  history=history.slice(0,20);
+  localStorage.setItem("wheelHistory",JSON.stringify(history));
+  renderHistory();
+
+  isSpinning=false;
+  $("spinBtn").disabled=false;
+ },4300);
+};
+
+$("authOpen").onclick=()=>openAuth("signup");
+$("authClose").onclick=closeAuth;
+$("authModal").onclick=e=>{if(e.target===$("authModal"))closeAuth()};
+$("authSwitch").onclick=()=>setMode(authMode==="signup"?"login":"signup");
+
+$("authSubmit").onclick=async()=>{
+ const email=$("authEmail").value.trim();
+ const password=$("authPass").value;
+ const nick=$("authNick").value.trim();
+
+ if(!email||!email.includes("@"))return message("Введи корректную почту.",true);
+ if(password.length<8)return message("Пароль должен быть минимум 8 символов.",true);
+ if(authMode==="signup"&&(nick.length<3||nick.length>20))
+  return message("Никнейм должен быть от 3 до 20 символов.",true);
+
+ $("authSubmit").disabled=true;
+ message("Подожди...");
+
+ try{
+  if(authMode==="signup"){
+   const {data,error}=await sbClient.auth.signUp({
+    email,
+    password,
+    options:{
+     data:{username:nick},
+     emailRedirectTo:location.origin
     }
+   });
+   if(error)throw error;
 
-    function openAuth(mode = "signup") {
-      setAuthMode(mode);
-      $("authModal").style.display = "flex";
-    }
+   if(data.session){
+    await loadProfile(data.user);
+    closeAuth();
+   }else{
+    message("Аккаунт создан! Подтверди почту через письмо от Supabase.");
+   }
+  }else{
+   const {data,error}=await sbClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await loadProfile(data.user);
+   closeAuth();
+  }
+ }catch(error){
+  message(error.message||"Ошибка авторизации.",true);
+ }finally{
+  $("authSubmit").disabled=false;
+  $("authSubmit").textContent=authMode==="signup"?"Создать аккаунт":"Войти";
+ }
+};
 
-    function closeAuth() {
-      $("authModal").style.display = "none";
-      showMessage("");
-    }
+$("logoutBtn").onclick=async()=>{
+ const {error}=await sbClient.auth.signOut();
+ if(error){console.error(error);return}
+ await refreshSession();
+};
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      const signup = mode === "signup";
-      $("authHeading").textContent = signup ? "Создать аккаунт" : "Войти в аккаунт";
-      $("authDescription").textContent = signup ? "Введи почту, никнейм и пароль." : "Введи почту и пароль.";
-      $("nickField").style.display = signup ? "block" : "none";
-      $("authPass").autocomplete = signup ? "new-password" : "current-password";
-      $("authSubmit").textContent = signup ? "Создать аккаунт" : "Войти";
-      $("authSwitch").textContent = signup ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
-      showMessage("");
-    }
+$("donateBtn").onclick=()=>{
+ $("donateInfo").textContent="Ссылка для поддержки будет добавлена отдельно. Не публикуй пароли, коды подтверждения или данные банковской карты.";
+};
 
-    async function loadProfile(user) {
-      const { data, error } = await sbClient
-        .from("profiles")
-        .select("username,demo_balance")
-        .eq("user_id", user.id)
-        .single();
+sbClient.auth.onAuthStateChange((event,session)=>{
+ if(session?.user)setTimeout(()=>loadProfile(session.user),0);
+ else{
+  $("profileName").textContent="Гость";
+  $("profileStatus").textContent="Войди или зарегистрируйся.";
+  $("balance").textContent="—";
+  $("profileLevel").textContent="Гость";
+  $("logoutBtn").style.display="none";
+  setHeader(null);
+ }
+});
 
-      if (error) {
-        $("profileName").textContent = user.email || "Пользователь";
-        $("profileStatus").textContent = "Аккаунт активен, но профиль пока не загрузился.";
-        $("balance").textContent = "—";
-        console.error("Profile load error:", error);
-        return;
-      }
-
-      $("profileName").textContent = data.username;
-      $("profileStatus").textContent = "Ты вошёл в аккаунт.";
-      $("balance").textContent = Number(data.demo_balance).toLocaleString("ru-RU");
-      $("logoutBtn").style.display = "inline-block";
-    }
-
-    async function refreshSession() {
-      const { data, error } = await sbClient.auth.getSession();
-      if (error) console.error(error);
-
-      const user = data?.session?.user;
-      if (user) {
-        await loadProfile(user);
-      } else {
-        $("profileName").textContent = "Гость";
-        $("profileStatus").textContent = "Ты не вошёл в аккаунт.";
-        $("balance").textContent = "—";
-        $("logoutBtn").style.display = "none";
-      }
-    }
-
-    $("authOpen").addEventListener("click", () => openAuth("signup"));
-    $("authClose").addEventListener("click", closeAuth);
-    $("authModal").addEventListener("click", (event) => {
-      if (event.target === $("authModal")) closeAuth();
-    });
-    $("authSwitch").addEventListener("click", () => {
-      setAuthMode(authMode === "signup" ? "login" : "signup");
-    });
-
-    $("authSubmit").addEventListener("click", async () => {
-      const email = $("authEmail").value.trim();
-      const password = $("authPass").value;
-      const nick = $("authNick").value.trim();
-
-      if (!email || !email.includes("@")) return showMessage("Введи корректную почту.", true);
-      if (password.length < 8) return showMessage("Пароль должен содержать минимум 8 символов.", true);
-      if (authMode === "signup" && (nick.length < 3 || nick.length > 20)) {
-        return showMessage("Никнейм должен быть длиной от 3 до 20 символов.", true);
-      }
-
-      $("authSubmit").disabled = true;
-      $("authSubmit").textContent = "Подожди...";
-      showMessage("");
-
-      try {
-        if (authMode === "signup") {
-          const { data, error } = await sbClient.auth.signUp({
-            email,
-            password,
-            options: { data: { username: nick }, emailRedirectTo: window.location.origin }
-          });
-          if (error) throw error;
-
-          if (data.session && data.user) {
-            await loadProfile(data.user);
-            closeAuth();
-          } else {
-            showMessage("Аккаунт создан. Проверь почту и подтверди регистрацию, затем войди.");
-          }
-        } else {
-          const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          await loadProfile(data.user);
-          closeAuth();
-        }
-      } catch (error) {
-        console.error("Authentication error:", error);
-        showMessage(error.message || "Не удалось выполнить действие.", true);
-      } finally {
-        $("authSubmit").disabled = false;
-        $("authSubmit").textContent = authMode === "signup" ? "Создать аккаунт" : "Войти";
-      }
-    });
-
-    $("logoutBtn").addEventListener("click", async () => {
-      const { error } = await sbClient.auth.signOut();
-      if (error) {
-        console.error(error);
-        return;
-      }
-      await refreshSession();
-    });
-
-    sbClient.auth.onAuthStateChange((_event, session) => {
-      if (session?.user) {
-        setTimeout(() => loadProfile(session.user), 0);
-      } else {
-        $("profileName").textContent = "Гость";
-        $("profileStatus").textContent = "Ты не вошёл в аккаунт.";
-        $("balance").textContent = "—";
-        $("logoutBtn").style.display = "none";
-      }
-    });
-
-    refreshSession();
-  </script>
+refreshSession();
+</script>
 </body>
 </html>
