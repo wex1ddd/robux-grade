@@ -133,18 +133,26 @@ button{box-shadow:0 5px 14px #0005;text-shadow:0 1px 4px #0004}
 <div id="authModal" style="display:none;position:fixed;inset:0;z-index:30;background:#020407c9;backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px">
  <div class="panel" style="width:min(420px,100%);position:relative">
   <button id="authClose" class="choice" style="float:right">✕</button>
-  <div class="title">АККАУНТ · ДЕМО-РЕЖИМ</div>
-  <h2 style="margin:0 0 8px">Добро пожаловать</h2>
-  <p class="fine">Создай демонстрационный профиль. Пароль используется только для проверки формы и не сохраняется.</p>
-  <div class="title" style="margin-top:18px">НИКНЕЙМ</div>
+  <div class="title">АККАУНТ</div>
+  <h2 id="authHeading" style="margin:0 0 8px">Создать аккаунт</h2>
+  <p class="fine">Введи почту, никнейм и пароль. Пароль обрабатывается Supabase Auth и не хранится на этом сайте.</p>
+  <div class="title" style="margin-top:18px">ЭЛЕКТРОННАЯ ПОЧТА</div>
+  <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" style="width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white">
+  <div class="title" style="margin-top:14px">НИКНЕЙМ</div>
   <input id="authNick" maxlength="20" autocomplete="username" placeholder="Твой ник" style="width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white">
   <div class="title" style="margin-top:14px">ПАРОЛЬ</div>
-  <input id="authPass" type="password" autocomplete="new-password" placeholder="Введи пароль" style="width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white">
-  <button id="authSubmit" class="go" style="margin-top:16px;width:100%">СОЗДАТЬ ДЕМО-ПРОФИЛЬ</button>
+  <input id="authPass" type="password" autocomplete="current-password" placeholder="Минимум 8 символов" style="width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white">
+  <button id="authSubmit" class="go" style="margin-top:16px;width:100%">СОЗДАТЬ АККАУНТ</button>
+  <button id="authSwitch" class="choice" style="margin-top:10px;width:100%">Уже есть аккаунт? Войти</button>
   <p id="authMessage" class="fine"></p>
  </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://jvlikvyildwofkcihcix.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_J7jY4zR3hwAA14oKtznxtw_c7HJ4bgy";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let authMode = "signup";
 let bal=500,stake=50,mult=2,tries=0,wins=0,rot=0,busy=false,bonus=false;const $=x=>document.getElementById(x);
 let demoUser=null;
 const demoBalances=Object.create(null);
@@ -168,16 +176,59 @@ $('grantSubmit').onclick=()=>{
  if(demoUser&&demoUser.toLowerCase()===key){bal=demoBalances[key];update()}
  $('adminMessage').textContent='Начислено '+Math.floor(amount).toLocaleString('ru-RU')+' виртуальных очков пользователю '+nick+'.';
 };
-$('authOpen').onclick=()=>{$('authModal').style.display='flex';$('authMessage').textContent=''};
+function setAuthMode(mode){
+ authMode=mode;
+ $('authHeading').textContent=mode==='signup'?'Создать аккаунт':'Войти в аккаунт';
+ $('authSubmit').textContent=mode==='signup'?'СОЗДАТЬ АККАУНТ':'ВОЙТИ';
+ $('authSwitch').textContent=mode==='signup'?'Уже есть аккаунт? Войти':'Нет аккаунта? Зарегистрироваться';
+ $('authNick').style.display=mode==='signup'?'block':'none';
+ $('authMessage').textContent='';
+ $('authPass').setAttribute('autocomplete',mode==='signup'?'new-password':'current-password');
+}
+$('authOpen').onclick=()=>{$('authModal').style.display='flex';setAuthMode('signup')};
 $('authClose').onclick=()=>{$('authModal').style.display='none'};
 $('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))$('authModal').style.display='none'});
-$('authSubmit').onclick=()=>{
- const nick=$('authNick').value.trim(),pass=$('authPass').value;
- if(nick.length<3){$('authMessage').textContent='Ник должен содержать минимум 3 символа.';return}
- if(pass.length<8){$('authMessage').textContent='Для проверки пароль должен быть не короче 8 символов.';return}
- demoUser=nick;if(demoBalances[nick.toLowerCase()]===undefined)demoBalances[nick.toLowerCase()]=500;bal=demoBalances[nick.toLowerCase()];$('profileName').textContent=nick;$('profileMode').textContent='Виртуальный профиль · только эта сессия';
- $('authMessage').textContent='Виртуальный профиль активирован. Пароль не сохранён.';
- $('authOpen').textContent='Профиль: '+nick;$('authPass').value='';
+$('authSwitch').onclick=()=>setAuthMode(authMode==='signup'?'login':'signup');
+$('authSubmit').onclick=async()=>{
+ const email=$('authEmail').value.trim();
+ const nick=$('authNick').value.trim();
+ const pass=$('authPass').value;
+ if(!email||!email.includes('@')){$('authMessage').textContent='Введи корректную электронную почту.';return}
+ if(authMode==='signup'&&(nick.length<3||nick.length>20)){$('authMessage').textContent='Никнейм должен быть от 3 до 20 символов.';return}
+ if(pass.length<8){$('authMessage').textContent='Пароль должен содержать минимум 8 символов.';return}
+ $('authSubmit').disabled=true;
+ $('authMessage').textContent='Подключаемся...';
+ try{
+  let result;
+  if(authMode==='signup'){
+   result=await supabase.auth.signUp({
+    email,password:pass,
+    options:{data:{username:nick}}
+   });
+  }else{
+   result=await supabase.auth.signInWithPassword({email,password:pass});
+  }
+  if(result.error) throw result.error;
+  if(authMode==='signup'&&!result.data.session){
+   $('authMessage').textContent='Аккаунт создан. Проверь почту и подтверди адрес, затем войди.';
+  }else{
+   const user=result.data.user;
+   const {data:profile,error:profileError}=await supabase
+    .from('profiles').select('username,demo_balance').eq('user_id',user.id).single();
+   if(profileError) throw profileError;
+   demoUser=profile.username;
+   bal=Number(profile.demo_balance);
+   $('profileName').textContent=profile.username;
+   $('profileMode').textContent='Аккаунт подключён';
+   $('authOpen').textContent='Профиль: '+profile.username;
+   $('authMessage').textContent='Успешный вход. Профиль загружен.';
+   update();
+  }
+ }catch(err){
+  $('authMessage').textContent=err.message||'Не удалось выполнить запрос. Проверь настройки Supabase.';
+ }finally{
+  $('authSubmit').disabled=false;
+ }
 };
 function update(){if(demoUser)demoBalances[demoUser.toLowerCase()]=bal;$('balance').textContent=bal;$('top').textContent=bal;$('attempts').textContent=tries;$('wins').textContent=wins;$('go').disabled=busy||bal<stake}
 $('stakes').onclick=e=>{let b=e.target.closest('[data-s]');if(!b||busy)return;stake=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));update()};
