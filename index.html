@@ -1,5 +1,20 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roblox Upgrade Practice</title>
 <style>
+body{text-shadow:0 2px 12px #0009}
+h1,.logo,.title,.gamehead b,.stats b,.hub strong{ text-shadow:0 3px 12px #000b,0 0 22px #dbe7f022 }
+.panel{box-shadow:0 22px 65px #0009,inset 0 1px 0 #ffffff0a}
+button{box-shadow:0 5px 14px #0005;text-shadow:0 1px 4px #0004}
+.hub{width:112px;height:112px;box-shadow:0 0 0 5px #303a46,0 0 25px #dbe6f055,inset 0 5px 15px #fff9}
+.hub strong{font-size:27px;letter-spacing:.4px;font-weight:1000;color:#10161e;text-shadow:0 2px 1px #fff9,0 4px 10px #0008}
+.hub small{font-size:8px;letter-spacing:1.8px;font-weight:950;color:#28323d;text-shadow:0 1px 2px #fff8}
+.feed-note{font-size:10px;line-height:1.5;color:#aab4c0;margin:-5px 0 14px}
+.winner-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff18}
+.winner-avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#f4d66b,#8d6419);color:#17130a;display:grid;place-items:center;font-weight:1000;box-shadow:0 4px 13px #0008}
+.winner-meta{min-width:0;flex:1}.winner-meta b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis}.winner-meta small{display:block;color:#98a4b1;font-size:9px;margin-top:3px}
+.winner-amount{color:#d9ff72;font-weight:950;font-size:11px;white-space:nowrap;text-shadow:0 0 12px #d9ff7255}
+.winner-empty{padding:18px 10px;text-align:center;color:#9da8b5;font-size:11px;line-height:1.7;border:1px dashed #ffffff22;border-radius:12px}
+@media(max-width:950px){.right{display:block}.right .winner-row{max-width:none}}
+
 .overlay{display:none;position:fixed;inset:0;z-index:40;background:#020407d9;backdrop-filter:blur(13px);align-items:center;justify-content:center;padding:18px}
 .modalbox{width:min(440px,100%);position:relative}.modalbox h2{margin:0 0 8px;font-size:23px}.modalbox input{width:100%;padding:13px;margin:7px 0 15px;border-radius:10px;border:1px solid #ffffff28;background:#0c1117;color:white;outline:none}.fieldlabel{display:block;font-size:10px;letter-spacing:1px;color:#aeb8c4;font-weight:900}
 .close{float:right}
@@ -69,7 +84,7 @@
   <circle id="chanceArc" cx="180" cy="180" r="157" fill="none" stroke="url(#chanceGradient)" stroke-width="13" stroke-linecap="round" transform="rotate(-90 180 180)" stroke-dasharray="986.46" stroke-dashoffset="572.15"/>
  </svg>
 </div>
-<div class="hub"><strong id="chanceLabel">42%</strong><small>ШАНС</small></div>
+<div class="hub"><strong id="chanceLabel">42%</strong><small>ШАНС УСПЕХА</small></div>
 <div class="wheel-coins" aria-hidden="true"><span class="coin3d wc1" aria-hidden="true"><svg width="42" height="42" viewBox="0 0 100 100">
 <defs><linearGradient id="gold-wc1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a8"/><stop offset=".28" stop-color="#f5c94d"/><stop offset=".62" stop-color="#a96a12"/><stop offset="1" stop-color="#ffe58b"/></linearGradient><linearGradient id="edge-wc1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4b9"/><stop offset="1" stop-color="#80500d"/></linearGradient></defs>
 <ellipse cx="50" cy="54" rx="43" ry="39" fill="#4b2f0a" opacity=".8"/>
@@ -99,7 +114,7 @@
 <path d="M20 30 Q45 4 72 24" fill="none" stroke="#fff" stroke-width="4" opacity=".45" stroke-linecap="round"/>
 </svg></span></div>
 </div><div class="controls"><div><div class="title">DEMO-ОЧКИ ДЛЯ ПОПЫТКИ</div><div class="choices" id="stakes"><button class="choice active" data-s="50">50</button><button class="choice" data-s="100">100</button><button class="choice" data-s="250">250</button></div></div><div><div class="title">ЦЕЛЕВОЙ МНОЖИТЕЛЬ</div><div class="choices" id="mults"><button class="choice active" data-m="2">x2</button><button class="choice" data-m="4">x4</button><button class="choice" data-m="8">x8</button><button class="choice" data-m="12">x12</button></div></div><button class="go" id="go">ЗАПУСТИТЬ ДЕМО-АПГРЕЙД</button></div><p class="fine">Только бесплатные тренировочные очки. Их нельзя купить, продать, обменять или вывести. Результат не даёт Robux, предметов Roblox или денежных выплат.</p></section>
-<aside class="panel right"><div class="title">ТВОЯ СТАТИСТИКА</div><div class="stats"><small>DEMO-БАЛАНС</small><b id="balance">500</b></div><div class="stats"><small>ПОПЫТКИ</small><b id="attempts">0</b></div><div class="stats"><small>УСПЕШНЫЕ АПГРЕЙДЫ</small><b id="wins">0</b></div><div class="hist" id="history"><div class="title">ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</div><div id="list"><div class="row"><span>Пока нет попыток</span><span>—</span></div></div></div></aside></div></main>
+<aside class="panel right"><div class="title">ПОСЛЕДНИЕ ПОБЕДЫ</div><div class="feed-note">Результаты демо-сессии в этом браузере. Это не общая статистика сайта.</div><div id="winners"><div class="winner-empty">Пока нет побед.<br>Первый успешный апгрейд появится здесь.</div></div></aside></div></main>
 <div id="adminModal" class="overlay">
  <div class="panel modalbox">
   <button id="adminClose" class="choice close">✕</button>
@@ -136,7 +151,7 @@ const chanceByMult={2:42,4:22,8:11,12:7};
 function currentChance(){return chanceByMult[mult]||7}
 function updateChance(){
  const pct=currentChance(),circ=2*Math.PI*157;
- $('chanceLabel').textContent=pct.toFixed(2)+'%';
+ $('chanceLabel').textContent=pct+'%';
  $('chanceArc').setAttribute('stroke-dasharray',circ.toFixed(2));
  $('chanceArc').setAttribute('stroke-dashoffset',(circ*(1-pct/100)).toFixed(2));
 }
@@ -167,6 +182,18 @@ function update(){if(demoUser)demoBalances[demoUser.toLowerCase()]=bal;$('balanc
 $('stakes').onclick=e=>{let b=e.target.closest('[data-s]');if(!b||busy)return;stake=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));update()};
 $('mults').onclick=e=>{let b=e.target.closest('[data-m]');if(!b||busy)return;mult=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('active',x===b));updateChance()};
 $('gift').onclick=()=>{if(bonus)return;bonus=true;bal+=100;$('gift').textContent='БОНУС ПОЛУЧЕН ✓';$('gift').disabled=true;update()};
-$('go').onclick=()=>{if(busy||bal<stake)return;busy=true;bal-=stake;update();let odds={2:.42,4:.22,8:.11,12:.07}[mult],win=Math.random()<odds;rot+=1440+Math.random()*720;$('wheel').style.transform=`rotate(${rot}deg)`;setTimeout(()=>{tries++;let result;if(win){wins++;bal+=stake*mult;result='+'+(stake*mult)+' DEMO'}else result='-'+stake+' DEMO';let r=document.createElement('div');r.className='row';let a=document.createElement('span'),b=document.createElement('span');a.textContent='x'+mult+' · '+(win?'Успех':'Попытка');b.textContent=result;r.append(a,b);$('list').prepend(r);if($('list').children.length>5)$('list').lastChild.remove();busy=false;update()},4300)};
+$('go').onclick=()=>{if(busy||bal<stake)return;busy=true;bal-=stake;update();let odds={2:.42,4:.22,8:.11,12:.07}[mult],win=Math.random()<odds;rot+=1440+Math.random()*720;$('wheel').style.transform=`rotate(${rot}deg)`;setTimeout(()=>{tries++;let result;if(win){
+ wins++;bal+=stake*mult;result='+'+(stake*mult)+' DEMO';
+ const feed=$('winners');const empty=feed.querySelector('.winner-empty');if(empty)empty.remove();
+ const row=document.createElement('div');row.className='winner-row';
+ const avatar=document.createElement('div');avatar.className='winner-avatar';avatar.textContent=(demoUser||'G').slice(0,1).toUpperCase();
+ const meta=document.createElement('div');meta.className='winner-meta';
+ const name=document.createElement('b');name.textContent=demoUser||'Guest Player';
+ const detail=document.createElement('small');detail.textContent='Демо-победа · x'+mult;
+ meta.append(name,detail);
+ const amount=document.createElement('div');amount.className='winner-amount';amount.textContent=result;
+ row.append(avatar,meta,amount);feed.prepend(row);if(feed.children.length>8)feed.lastChild.remove();
+ }else{result='-'+stake+' DEMO'}
+ busy=false;update()},4300)};
 update();updateChance();
 </script></body></html>
